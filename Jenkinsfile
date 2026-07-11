@@ -16,11 +16,7 @@ pipeline {
             }
         }
 
-        stage('Build Image') {
-            steps {
-                bat 'docker build -t %IMAGE%:%BUILD_NUMBER% .'
-            }
-        }
+        
 
         stage('Docker Login') {
             steps {
@@ -35,7 +31,11 @@ pipeline {
                 }
             }
         }
-
+        stage('Build Image') {
+            steps {
+                bat 'docker build -t %IMAGE%:%BUILD_NUMBER% .'
+            }
+        } 
         stage('Push Image') {
             steps {
                 bat 'docker push %IMAGE%:%BUILD_NUMBER%'
